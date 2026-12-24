@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -25,8 +24,100 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="./favicon.ico?v=3" type="image/x-icon">
+
+    <style>
+        /* MENU DE NAVEGAÇÃO */
+        .menu-topo {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            padding: 20px;
+            background: rgba(8, 8, 12, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.18);
+        }
+
+        .menu-topo a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .menu-topo a:hover {
+            color: #a78bfa;
+            text-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        #visualizador {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: zoom-out;
+        }
+
+        #imagem-ampliada {
+            max-width: 95%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 10px;
+            cursor: default;
+        }
+
+        .fechar-imagem {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .projeto-imagem img {
+            cursor: zoom-in;
+        }
+
+        /* AJUSTE PARA CELULAR */
+        @media (max-width: 600px) {
+            .menu-topo {
+                gap: 18px;
+                padding: 17px 10px;
+            }
+
+            .menu-topo a {
+                font-size: 12px;
+            }
+        }
+    </style>
 </head>
 
+<body>
+
+    <!-- MENU SUPERIOR -->
+    <nav class="menu-topo">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+    </nav>
 
     <main>
 
@@ -142,7 +233,9 @@
 
                 <div class="projetos-grid">
 
+                    <!-- PROJETO 01 -->
                     <article class="projeto-card">
+
                         <div class="projeto-imagem projeto-um">
                             <span class="projeto-numero">01</span>
                             <span class="projeto-icone">&lt;/&gt;</span>
@@ -150,17 +243,39 @@
                         </div>
 
                         <div class="projeto-info">
-                            <p class="projeto-categoria">HTML • CSS</p>
-                            <h3>Meu primeiro site</h3>
-                            <p>
-                                Meu primeiro projeto de desenvolvimento
-                                web e construção de interfaces.
+
+                            <p class="projeto-categoria">
+                                HTML • CSS • JAVASCRIPT
                             </p>
-                            <span class="projeto-status">● CONCLUINDO</span>
+
+                            <h3>kael.dev — Meu Portfólio</h3>
+
+                            <p>
+                                Meu primeiro site pessoal, desenvolvido
+                                para apresentar meus projetos, habilidades
+                                e minha jornada na tecnologia.
+                            </p>
+
+                            <a
+                                href="https://kaelxz14.github.io/kael-dev/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="botao-principal"
+                            >
+                                Visitar site ↗
+                            </a>
+
+                            <span class="projeto-status">
+                                ● CONCLUÍDO
+                            </span>
+
                         </div>
+
                     </article>
 
+                    <!-- PROJETO 02 -->
                     <article class="projeto-card">
+
                         <div class="projeto-imagem projeto-dois">
                             <span class="projeto-numero">02</span>
                             <span class="projeto-icone">✦</span>
@@ -170,15 +285,22 @@
                         <div class="projeto-info">
                             <p class="projeto-categoria">DESIGN</p>
                             <h3>Projeto criativo</h3>
+
                             <p>
                                 Novas experiências visuais e ideias
                                 transformadas em projetos digitais.
                             </p>
-                            <span class="projeto-status">● EM BREVE</span>
+
+                            <span class="projeto-status">
+                                ● EM BREVE
+                            </span>
                         </div>
+
                     </article>
 
+                    <!-- PROJETO 03 -->
                     <article class="projeto-card">
+
                         <div class="projeto-imagem projeto-tres">
                             <span class="projeto-numero">03</span>
                             <span class="projeto-icone">⌘</span>
@@ -188,12 +310,51 @@
                         <div class="projeto-info">
                             <p class="projeto-categoria">TECNOLOGIA</p>
                             <h3>Próximo projeto</h3>
+
                             <p>
                                 Mais ideias, aprendizados e desafios
                                 durante minha jornada.
                             </p>
-                            <span class="projeto-status">● EM BREVE</span>
+
+                            <span class="projeto-status">
+                                ● EM BREVE
+                            </span>
                         </div>
+
+                    </article>
+
+                    <!-- PROJETO 04 -->
+                    <article class="projeto-card">
+
+                        <div class="projeto-imagem">
+                            <img
+                                src="images/banner-kaeldev.png"
+                                alt="Banner e identidade visual kael.dev"
+                                style="width: 100%; height: 100%; object-fit: cover;"
+                                onclick="abrirImagem(this.src)"
+                            >
+                        </div>
+
+                        <div class="projeto-info">
+
+                            <p class="projeto-categoria">
+                                GRAPHIC DESIGN • BRANDING
+                            </p>
+
+                            <h3>Identidade Visual kael.dev</h3>
+
+                            <p>
+                                Criação de uma identidade visual moderna,
+                                representando tecnologia, criatividade
+                                e desenvolvimento digital.
+                            </p>
+
+                            <span class="projeto-status">
+                                ● CONCLUÍDO
+                            </span>
+
+                        </div>
+
                     </article>
 
                 </div>
@@ -259,7 +420,46 @@
 
     </footer>
 
+    <!-- VISUALIZADOR DE IMAGEM -->
+    <div id="visualizador" onclick="fecharImagem()">
+
+        <span class="fechar-imagem" onclick="fecharImagem()">
+            &times;
+        </span>
+
+        <img
+            id="imagem-ampliada"
+            src=""
+            alt="Imagem ampliada"
+            onclick="event.stopPropagation()"
+        >
+
+    </div>
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
+    <script>
+        function abrirImagem(src) {
+            const visualizador = document.getElementById("visualizador");
+            const imagem = document.getElementById("imagem-ampliada");
+
+            imagem.src = src;
+            visualizador.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function fecharImagem() {
+            document.getElementById("visualizador").style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                fecharImagem();
+            }
+        });
+    </script>
 
 </body>
 </html>
